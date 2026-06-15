@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>15contotvcom | TV Ao Vivo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #0a0f1e 0%, #0c1222 100%);
+            color: #f0f3fa;
+            line-height: 1.4;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.2rem 1.5rem 2rem;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.8rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .logo-area img {
+            max-height: 70px;
+            width: auto;
+            border-radius: 14px;
+            transition: transform 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .logo-area img:hover {
+            transform: scale(1.02);
+        }
+
+        .slogan-tag {
+            text-align: right;
+            font-style: italic;
+            font-weight: 500;
+            background: rgba(0,0,0,0.5);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            color: #ffde9c;
+        }
+
+        .slogan-tag span {
+            font-weight: bold;
+            color: #ffc107;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 1.8rem;
+            margin: 1.5rem 0 2rem;
+        }
+
+        .player-wrapper {
+            background: #000000cc;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.6);
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(255,215,0,0.3);
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            background: #0a0a0a;
+        }
+
+        .video-container iframe,
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            outline: none;
+        }
+
+        .native-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: #000;
+        }
+
+        .player-status {
+            background: #11161f;
+            padding: 0.6rem 1rem;
+            font-size: 0.8rem;
+            text-align: center;
+            color: #a0c4ff;
+            border-top: 1px solid #2a3346;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .planos-card {
+            background: linear-gradient(145deg, #11161f, #0d111a);
+            border-radius: 28px;
+            padding: 1.5rem 1.2rem;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,215,0,0.25);
+            height: fit-content;
+        }
+
+        .planos-card h3 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFD966, #FFB347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .sub-planos {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #b9c7dd;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px dashed #2e3a4e;
+            padding-bottom: 0.7rem;
+        }
+
+        .plano-item {
+            background: #0c111c;
+            margin-bottom: 1rem;
+            border-radius: 60px;
+            padding: 0.2rem 0.2rem 0.2rem 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            transition: all 0.2s;
+            border: 1px solid #2a3346;
+        }
+
+        .plano-item:hover {
+            border-color: #ffc107;
+            background: #111a28;
+            transform: translateX(3px);
+        }
+
+        .plano-nome {
+            font-weight: 700;
+            font-size: 1rem;
+            background: #ffc10720;
+            padding: 0.2rem 0.6rem;
+            border-radius: 30px;
+            color: #FFDE9E;
+        }
+
+        .plano-preco {
+            font-weight: 800;
+            font-size: 1.2rem;
+            letter-spacing: -0.5px;
+            color: #FFD966;
+        }
+
+        /* Botão TESTE GRÁTIS AGORA - estilo chamativo */
+        .btn-telegram {
+            background: linear-gradient(95deg, #2c7a47, #1e5a36);
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            letter-spacing: 0.5px;
+        }
+
+        .btn-telegram:hover {
+            background: linear-gradient(95deg, #3a9a5a, #2a7a45);
+            transform: scale(1.02);
+            box-shadow: 0 0 12px #2ecc71;
+        }
+
+        .footer {
+            margin-top: 3rem;
+            text-align: center;
+            padding-top: 1.8rem;
+            border-top: 1px solid #232a38;
+        }
+
+        .telegram-contact {
+            background: #1e2a3a;
+            border-radius: 60px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0.7rem 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: 0.2s;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+        }
+
+        .telegram-contact:hover {
+            background: #2b3f5a;
+            box-shadow: 0 5px 12px #ffd96630;
+        }
+
+        .brand-footer {
+            font-size: 0.85rem;
+            color: #9aaec9;
+            margin-top: 1rem;
+        }
+
+        .destaque-principal {
+            background: linear-gradient(95deg, #ffb34720, #ffdd8820);
+            padding: 1rem 1.2rem;
+            border-radius: 60px;
+            text-align: center;
+            margin: 1rem 0 0.5rem;
+            font-weight: 800;
+            font-size: 1.8rem;
+            backdrop-filter: blur(4px);
+            border: 1px solid #ffc10730;
+        }
+
+        .nome-grande {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FFE0A3, #FFB347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        @media (max-width: 800px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .slogan-tag {
+                text-align: left;
+                width: 100%;
+            }
+            .plano-item {
+                flex-wrap: wrap;
+                justify-content: space-between;
+            }
+            .nome-grande {
+                font-size: 1.5rem;
+            }
+            .destaque-principal {
+                font-size: 1.3rem;
+            }
+            .btn-telegram {
+                font-size: 0.7rem;
+                padding: 0.4rem 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0.8rem;
+            }
+            .planos-card h3 {
+                font-size: 1.4rem;
+            }
+            .nome-grande {
+                font-size: 1.3rem;
+            }
+        }
+
+        .quality-badge {
+            background: #1e2c3c;
+            border-radius: 30px;
+            padding: 0.3rem 0.9rem;
+            font-size: 0.7rem;
+            text-align: center;
+            display: inline-block;
+            margin-top: 0.8rem;
+            color: #ffde9c;
+        }
+
+        .sound-btn {
+            background: #2c3e66;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-left: 8px;
+        }
+        .sound-btn:hover {
+            background: #ffb347;
+            color: #0a0f1e;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Topo: Logo lado esquerdo -->
+    <div class="topbar">
+        <div class="logo-area">
+            <a href='https://postimg.cc/CZc9ksrn' target='_blank' rel="noopener noreferrer">
+                <img src='https://i.postimg.cc/CZc9ksrn/IMG-20260613-WA0276-2.jpg' 
+                     alt='15contotvcom' 
+                     border='0'>
+            </a>
+        </div>
+        <div class="slogan-tag">
+            📺 <span>Qualidade que cabe no seu bolso</span> / diversão pra toda família
+        </div>
+    </div>
+
+    <!-- Grid principal: Player + planos -->
+    <div class="content-grid">
+        <!-- Coluna do canal ao vivo -->
+        <div class="player-wrapper">
+            <div class="video-container" id="videoContainer">
+                <video id="hlsVideo" class="native-video" controls autoplay playsinline muted="muted"></video>
+            </div>
+            <div class="player-status" id="playerStatus">
+                🟢 AO VIVO | 15contotvcom
+                <span class="sound-btn" id="unmuteBtn">🔊 Ativar som</span>
+            </div>
+        </div>
+
+        <!-- Coluna de planos (lateral direita) - BOTÕES ALTERADOS PARA TESTE GRÁTIS AGORA -->
+        <div class="planos-card">
+            <h3>⚡ PLANOS</h3>
+            <div class="sub-planos">👉 Clique em "TESTE GRÁTIS AGORA" e fale conosco 👈</div>
+
+            <div class="plano-item">
+                <span class="plano-nome">📆 1 MÊS - R$ 15</span>
+                <a href="https://t.me/+FKO71jOPH71kYjAx" target="_blank" class="btn-telegram">🎬 TESTE GRÁTIS AGORA</a>
+            </div>
+            <div class="plano-item">
+                <span class="plano-nome">🗓️ 3 MESES - R$ 35</span>
+                <a href="https://t.me/+FKO71jOPH71kYjAx" target="_blank" class="btn-telegram">🎬 TESTE GRÁTIS AGORA</a>
+            </div>
+            <div class="plano-item">
+                <span class="plano-nome">📅 6 MESES - R$ 60</span>
+                <a href="https://t.me/+FKO71jOPH71kYjAx" target="_blank" class="btn-telegram">🎬 TESTE GRÁTIS AGORA</a>
+            </div>
+            <div class="plano-item">
+                <span class="plano-nome">🌟 8 MESES - R$ 75</span>
+                <a href="https://t.me/+FKO71jOPH71kYjAx" target="_blank" class="btn-telegram">🎬 TESTE GRÁTIS AGORA</a>
+            </div>
+            <div class="plano-item">
+                <span class="plano-nome">🏆 12 MESES - R$ 100</span>
+                <a href="https://t.me/+FKO71jOPH71kYjAx" target="_blank" class="btn-telegram">🎬 TESTE GRÁTIS AGORA</a>
+            </div>
+            
+            <div class="quality-badge">
+                ✅ Teste grátis via Telegram • Suporte 24h
+            </div>
+        </div>
+    </div>
+
+    <!-- Destaque principal: apenas 15contotvcom -->
+    <div class="destaque-principal">
+        <span class="nome-grande">15contotvcom</span>
+    </div>
+
+    <!-- Rodapé: link Telegram + direitos reservados -->
+    <div class="footer">
+        <a href="https://t.me/+FKO71jOPH71kYjAx" target="_blank" class="telegram-contact">
+            💬 Entre em contato pelo Telegram 💬<br>
+            <span style="font-size:0.7rem;">t.me/+FKO71jOPH71kYjAx</span>
+        </a>
+        <div class="brand-footer">
+            © 2026 15contotvcom - Todos os direitos reservados.
+        </div>
+        <div style="font-size:0.7rem; margin-top: 0.6rem; opacity:0.7;">
+            * Clique em "TESTE GRÁTIS AGORA" e garanta seu acesso via Telegram.
+        </div>
+    </div>
+</div>
+
+<!-- Script HLS + autoplay + ativação de som -->
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script>
+    (function() {
+        const video = document.getElementById('hlsVideo');
+        const streamUrl = 'https://stmv2.webtvninjas.com.br/tvnovajuarez/tvnovajuarez/playlist.m3u8';
+        const unmuteBtn = document.getElementById('unmuteBtn');
+        const statusDiv = document.getElementById('playerStatus');
+        
+        if (!video) return;
+
+        let hlsInstance = null;
+
+        function initPlayer() {
+            if (Hls.isSupported()) {
+                const hls = new Hls({
+                    enableWorker: true,
+                    lowLatencyMode: true,
+                    maxLoadingDelay: 4,
+                    startPosition: -1,
+                    manifestLoadingTimeOut: 10000,
+                    levelLoadingTimeOut: 8000,
+                });
+                hls.loadSource(streamUrl);
+                hls.attachMedia(video);
+                hls.on(Hls.Events.MANIFEST_PARSED, function() {
+                    video.play().catch(e => {
+                        console.warn("Autoplay bloqueado: ", e);
+                        if(statusDiv && !statusDiv.innerHTML.includes("Clique")) {
+                            let msgSpan = document.createElement('span');
+                            msgSpan.style.fontSize = "0.7rem";
+                            msgSpan.style.marginLeft = "8px";
+                            msgSpan.innerText = "▶️ Clique no player para iniciar";
+                            statusDiv.appendChild(msgSpan);
+                        }
+                    });
+                });
+                hls.on(Hls.Events.ERROR, function (event, data) {
+                    console.error("Erro HLS:", data);
+                    if (data.fatal) {
+                        switch(data.type) {
+                            case Hls.ErrorTypes.NETWORK_ERROR:
+                                hls.startLoad();
+                                break;
+                            case Hls.ErrorTypes.MEDIA_ERROR:
+                                hls.recoverMediaError();
+                                break;
+                            default:
+                                break;
+                        }
+                    }
+                    if(statusDiv && !statusDiv.innerHTML.includes("Reconectando")) {
+                        statusDiv.innerHTML = '⚠️ Reconectando ao canal 15contotvcom... ⚠️';
+                        const newBtn = document.createElement('span');
+                        newBtn.className = 'sound-btn';
+                        newBtn.innerText = '🔊 Ativar som';
+                        newBtn.id = 'unmuteBtn';
+                        statusDiv.appendChild(newBtn);
+                        document.getElementById('unmuteBtn')?.addEventListener('click', unmuteHandler);
+                    }
+                });
+                hlsInstance = hls;
+            } 
+            else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+                video.src = streamUrl;
+                video.addEventListener('loadedmetadata', () => {
+                    video.play().catch(e => console.log("autoplay nativo falhou", e));
+                });
+            } 
+            else {
+                const container = document.querySelector('.video-container');
+                if(container) {
+                    container.innerHTML = `<div style="display:flex; align-items:center; justify-content:center; height:100%; background:#0a0a0a; flex-direction:column; gap:15px; text-align:center;">
+                        <span style="color:#ffaa44;">⚠️ Seu navegador não suporta reprodução HLS.</span>
+                        <a href="${streamUrl}" target="_blank" style="background:#ffc107; color:#000; padding:8px 16px; border-radius:40px; text-decoration:none;">📡 Assistir via link externo</a>
+                        <p style="font-size:12px;">Use Chrome, Edge ou Safari para melhor experiência.</p>
+                    </div>`;
+                }
+                return;
+            }
+        }
+
+        function unmuteHandler() {
+            if(video) {
+                video.muted = false;
+                video.volume = 0.7;
+                video.play().then(() => {
+                    if(statusDiv) {
+                        statusDiv.innerHTML = '🔊 Áudio ativado | 15contotvcom';
+                        const newBtn = document.createElement('span');
+                        newBtn.className = 'sound-btn';
+                        newBtn.innerText = '🔊 Som ligado';
+                        newBtn.style.background = "#ffb347";
+                        newBtn.style.cursor = "default";
+                        newBtn.style.opacity = "0.8";
+                        statusDiv.appendChild(newBtn);
+                    }
+                }).catch(err => {
+                    console.warn("Não foi possível ativar som: ", err);
+                    if(statusDiv) {
+                        statusDiv.innerHTML = '🔇 Clique no player para ativar o som | 15contotvcom';
+                        const retryBtn = document.createElement('span');
+                        retryBtn.className = 'sound-btn';
+                        retryBtn.innerText = '🔊 Tentar ativar';
+                        retryBtn.onclick = () => {
+                            video.muted = false;
+                            video.play().then(() => {
+                                statusDiv.innerHTML = '🔊 Áudio ativado | 15contotvcom';
+                                const okSpan = document.createElement('span');
+                                okSpan.className = 'sound-btn';
+                                okSpan.innerText = '🔊 OK';
+                                okSpan.style.background = "#ffb347";
+                                statusDiv.appendChild(okSpan);
+                            });
+                        };
+                        statusDiv.appendChild(retryBtn);
+                    }
+                });
+            }
+        }
+
+        initPlayer();
+
+        if(unmuteBtn) {
+            unmuteBtn.addEventListener('click', unmuteHandler);
+        } else {
+            document.body.addEventListener('click', (e) => {
+                if(e.target && e.target.id === 'unmuteBtn') {
+                    unmuteHandler();
+                }
+            });
+        }
+
+        function softReconnect() {
+            if (hlsInstance && Hls.isSupported()) {
+                try {
+                    hlsInstance.loadSource(streamUrl);
+                    if(statusDiv) statusDiv.innerHTML = '🔄 Reconectando ao canal 15contotvcom... 🔄';
+                } catch(e) {}
+            } else if (video && !video.src && !Hls.isSupported()) {
+                if(video.canPlayType('application/vnd.apple.mpegurl')) video.src = streamUrl;
+            }
+        }
+        
+        video.addEventListener('stalled', () => {
+            console.log("Stalled detectado, recuperando...");
+            setTimeout(() => {
+                if (video && video.paused && !video.ended) {
+                    video.play().catch(e=>console.log);
+                    if (hlsInstance) hlsInstance.startLoad();
+                }
+            }, 1000);
+        });
+        
+        setInterval(() => {
+            if (video && video.networkState === 3 && video.readyState <= 1) {
+                console.log("Stream travada, reconectando");
+                softReconnect();
+            }
+        }, 25000);
+        
+        window.addEventListener('load', () => {
+            if (video && video.error && !Hls.isSupported()) {
+                setTimeout(() => {
+                    if(video.canPlayType('application/vnd.apple.mpegurl')) video.src = streamUrl;
+                }, 2000);
+            }
+        });
+    })();
+</script>
+</body>
+</html>
